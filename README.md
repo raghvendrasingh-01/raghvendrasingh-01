@@ -2,7 +2,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/singularity-hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/singularity-hero-light.svg">
+<<<<<<< HEAD
     <img src="assets/singularity-hero-light.svg" alt="Raghvendra Singh — Singularity hero: 649 contributions across 104 active days, longest streak 15 days" width="100%">
+=======
+    <img src="assets/singularity-hero-light.svg" alt="Raghvendra Singh — Singularity hero: 649 contributions across 102 active days, longest streak 14 days" width="100%">
+>>>>>>> 69fbcec (first commit)
   </picture>
 </p>
 
@@ -16,16 +20,20 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-board-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/pacman-board-light.svg">
+<<<<<<< HEAD
     <img src="assets/pacman-board-light.svg" alt="Raghvendra Singh — Pac-Man contribution maze: 649 contributions, 104 active days, best day 52 on DEC 10, longest streak 15 days" width="100%">
+=======
+    <img src="assets/pacman-board-light.svg" alt="Raghvendra Singh — Pac-Man contribution graph: 649 contributions, 102 active days, best day 52 on DEC 10, longest streak 14 days" width="100%">
+>>>>>>> 69fbcec (first commit)
   </picture>
 </p>
 
 <details>
 <summary>How to read the instruments</summary>
 
-- **Singularity hero** — every one of the last 365 days is a particle in a Keplerian orbit around Gargantua. Busier days sit closer to the event horizon, burn brighter and run faster; quiet days become outer dust. The left readout tracks yearly contributions, active days and the longest streak.
-- **Pac-Man maze** — the 52 × 7 arcade board is the contribution calendar, Sunday top to Saturday bottom. Dim dots are quiet days, brass and amber pellets are 1–2 and 3–5 commits, and the pulsing power pellets mark the busiest corridor days.
-- **The ghosts** — Pulse, KeyPulse, CodeForge and Resume AI patrol the corridors. Pac-Man follows a verified wall-free route, clears pellets as he passes, powers up, eats two ghosts for +200 and +400, and sends their eyes back to the pen.
+- **Singularity hero** — a Gargantua-style Kerr black hole with relativistic Doppler beaming, continuous gravitational lensing arches, sheared Einstein background stars, and a razor-thin photon ring. Every one of the last 365 days orbits in Keplerian rings around the shadow; busier days sit closer and burn hotter.
+- **Pac-Man contribution graph** — your complete, unobstructed GitHub contribution calendar (Sunday top to Saturday bottom, with exact month and weekday axes plus intensity legend) framed inside a double-line neon arcade maze with side warp tunnels. Quiet days carry subtle arcade dots and the top 4 peak days pulse as power pellets.
+- **The ghosts** — Pulse, KeyPulse, CodeForge and Resume AI patrol across the real calendar. Pac-Man sweeps through active streaks eating tiles (leaving faint outlines so the real graph stays readable), powers up, eats two ghosts for +200 and +400, and sends their eyes back through the warp tunnel before every tile respawns.
 </details>
 
 ### Featured Builds
