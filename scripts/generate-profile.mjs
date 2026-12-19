@@ -82,17 +82,16 @@ const CARD_PALETTES = {
 };
 
 const DAY_MS = 86400000;
-const PAC_LOOP_SECONDS = 30;
+const PAC_LOOP_SECONDS = 20;
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
-// Singularity hero geometry (Gargantua-inspired Kerr shadow + tilted disk)
 const HERO_CX = 682;
 const HERO_CY = 182;
-const HERO_RS = 52; // Event horizon shadow radius
+const HERO_RS = 52;
 const HERO_TILT_DEG = -7;
 const HERO_TILT = (HERO_TILT_DEG * Math.PI) / 180;
-const HERO_ASPECT = 0.23; // Foreshortened disk inclination (~13° viewing angle)
+const HERO_ASPECT = 0.23;
 const HERO_RINGS = 10;
 const HERO_R0 = 128;
 const HERO_RSTEP = 13;
@@ -122,7 +121,6 @@ const HERO_PALETTES = {
     shadow: '#010102', shadowEdge: '#2A0F04',
     photonHot: '#FFFFFF', photonWarm: '#FFE8C2', photonMid: '#FF9B38', photonCool: '#A63A0B',
     cyanWhisper: '#00CEA8', cyanWhisperOp: 0.18,
-    // Plasma Doppler ramp (approaching left white-gold -> amber -> receding right crimson-smoke)
     dopplerStops: [
       [0.0, '#FFFDF7', 0.96],
       [0.14, '#FFF2CE', 0.94],
@@ -234,7 +232,6 @@ const PAC_PALETTES = {
     boardBg: '#0E0D0C',
     hudFill: '#121110', panelFill: '#101011', panelStroke: '#E8B86D',
     text: '#F5F0E6', sub: '#B8B0A4', dim: '#756C63',
-    // Real contribution calendar tile levels (0 -> 4) in cohesive Gargantua amber/gold palette
     lvl: [
       { fill: '#171513', stroke: '#25211D' },
       { fill: '#573314', stroke: '#7A471B' },
@@ -245,7 +242,7 @@ const PAC_PALETTES = {
     eatenFill: '#121110', eatenStroke: '#3B2F22',
     quietDot: '#4C453E',
     powerCore: '#FFF8EA', powerRing: '#FF9638',
-    pacFill: '#FFD447', pacStroke: '#FFF3C4', pacEye: '#121110', pacGlow: '#FFB000',
+    pacGrad0: '#FFF066', pacGrad1: '#FFD400', pacGrad2: '#F0A500',
     fright: '#17327F', frightStroke: '#00CEA8', frightEye: '#F5F0E6', frightMouth: '#F5F0E6',
     flash: '#F5F0E6', flashStroke: '#00CEA8', flashEye: '#17327F', flashMouth: '#17327F', flashPupil: '#17327F',
     pop: '#FFE9C8', popStroke: '#09090B',
@@ -270,7 +267,7 @@ const PAC_PALETTES = {
     eatenFill: '#EFE9DE', eatenStroke: '#CFC3AE',
     quietDot: '#BDB19F',
     powerCore: '#FFF8EA', powerRing: '#D95B00',
-    pacFill: '#E39A12', pacStroke: '#121110', pacEye: '#121110', pacGlow: '#D95B00',
+    pacGrad0: '#FFE047', pacGrad1: '#F5B800', pacGrad2: '#D48800',
     fright: '#1E3A8A', frightStroke: '#008B72', frightEye: '#FFFDF7', frightMouth: '#FFFDF7',
     flash: '#FFFFFF', flashStroke: '#008B72', flashEye: '#1E3A8A', flashMouth: '#1E3A8A', flashPupil: '#1E3A8A',
     pop: '#D95B00', popStroke: '#F6F2EA',
@@ -410,7 +407,6 @@ function normalizeDays(rawDays, windowStart) {
 }
 
 function buildCalendarWeeks(days, today) {
-  // Build exact GitHub-style Sun..Sat columns covering the full 365-day window (52 or 53 weeks)
   const firstDate = parseIsoDay(days[0].date);
   const startSun = addDays(firstDate, -firstDate.getUTCDay());
   const endSat = addDays(today, 6 - today.getUTCDay());
@@ -621,15 +617,12 @@ function ellipseArcPath(cx, cy, rx, ry, startDeg, endDeg, steps = 32) {
 }
 
 function warpedArchPath(cx, cy, rx, ry, side, flareX, flareY, steps = 44) {
-  // Smooth continuous Gargantua gravitational lensing arch blending organically into the disk plane
-  // side = -1 for upper arch, +1 for lower arch
   const parts = [];
   for (let i = 0; i <= steps; i += 1) {
-    const u = i / steps; // 0 (left wing) -> 0.5 (apex) -> 1 (right wing)
-    const angle = Math.PI * (1 - u); // pi -> 0
-    const cosA = Math.cos(angle); // -1 -> 1
-    const sinA = Math.sin(angle); // 0 -> 1 -> 0
-    // Smooth rounded dome curving softly outward at its base into the accretion plane
+    const u = i / steps;
+    const angle = Math.PI * (1 - u);
+    const cosA = Math.cos(angle);
+    const sinA = Math.sin(angle);
     const wing = Math.pow(1 - sinA, 3.0);
     const x = cx + cosA * (rx + wing * flareX);
     const y = cy + side * (Math.pow(sinA, 0.86) * ry + wing * flareY);
@@ -643,7 +636,6 @@ function renderHero(theme, stats) {
   const rnd = mulberry32(0x9a4c17);
   const days = stats.days.map((day, index) => ({ i: index, c: day.count }));
 
-  // Bucket 365 days into Keplerian rings (busier days hug inner hot orbits)
   const rings = Array.from({ length: HERO_RINGS }, () => []);
   const activeDays = days.filter((day) => day.c > 0).sort((a, b) => b.c - a.c || a.i - b.i);
   const quietDays = days.filter((day) => day.c === 0).sort((a, b) => a.i - b.i);
@@ -721,7 +713,6 @@ function renderHero(theme, stats) {
     keyframes += `@keyframes orb${i}{${kf}}`;
   }
 
-  // Deep-space starfield + Einstein-lensed background star arcs near the shadow halo
   let starSvg = '';
   for (let i = 0; i < 165; i += 1) {
     const x = 16 + rnd() * 928;
@@ -735,7 +726,6 @@ function renderHero(theme, stats) {
     const color = p.starCols[Math.floor(rnd() * p.starCols.length)];
     const opacity = p.starOp[0] + rnd() * (p.starOp[1] - p.starOp[0]);
     if (dist > HERO_RS + 34 && dist < 178 && rnd() < 0.36) {
-      // Tangentially sheared star arc from gravitational lensing
       const angle = Math.atan2(dy, dx);
       const halfSpan = ((16 / dist) * (0.65 + rnd() * 0.9)) * 0.5;
       const x1 = HERO_CX + dist * Math.cos(angle - halfSpan);
@@ -752,18 +742,15 @@ function renderHero(theme, stats) {
     starSvg += `<path d="M ${x} ${y - s} Q ${x} ${y} ${x + s} ${y} Q ${x} ${y} ${x} ${y + s} Q ${x} ${y} ${x - s} ${y} Q ${x} ${y} ${x} ${y - s} Z" fill="${p.sparkle}" opacity="${p.sparkleOp}"/>`;
   }
 
-  // Far-side warped gravitational lensing arches (upper & lower, seamlessly curving into disk wings!)
   let archBloomSvg = '';
   let archUpperSvg = '';
   let archLowerSvg = '';
 
-  // Broad luminous gas shell behind the arches (gives soft volumetric relativistic glow)
   const archShellU = warpedArchPath(HERO_CX, HERO_CY + 1, 60, 62, -1, 56, 1);
   const archShellU2 = warpedArchPath(HERO_CX, HERO_CY + 1, 71, 79, -1, 74, 2);
   const archShellU3 = warpedArchPath(HERO_CX, HERO_CY + 1, 82, 95, -1, 92, 3);
   const archShellL = warpedArchPath(HERO_CX, HERO_CY + 1, 58, 55, 1, 50, 1);
   const archShellL2 = warpedArchPath(HERO_CX, HERO_CY + 1, 69, 69, 1, 68, 2);
-  // Continuous soft crescent halo connecting upper & lower arches seamlessly
   archBloomSvg += `<circle cx="${HERO_CX}" cy="${HERO_CY - 8}" r="80" fill="none" stroke="url(#archGradU)" stroke-width="26" opacity="${p.bloomArchOp * (p.name === 'dark' ? 0.42 : 0.34)}" filter="url(#gBlur14)"/>`;
   archBloomSvg += `<path d="${archShellU3}" fill="none" stroke="url(#archGradU)" stroke-width="24" stroke-linecap="round" opacity="${p.bloomArchOp * 0.68}" filter="url(#gBlur14)"/>`;
   archBloomSvg += `<path d="${archShellU2}" fill="none" stroke="url(#archGradU)" stroke-width="15" stroke-linecap="round" opacity="${p.bloomArchOp * 0.95}" filter="url(#gBlur7)"/>`;
@@ -771,7 +758,6 @@ function renderHero(theme, stats) {
   archBloomSvg += `<path d="${archShellL2}" fill="none" stroke="url(#archGradL)" stroke-width="18" stroke-linecap="round" opacity="${p.bloomArchOp * 0.6}" filter="url(#gBlur14)"/>`;
   archBloomSvg += `<path d="${archShellL}" fill="none" stroke="url(#archGradL)" stroke-width="9" stroke-linecap="round" opacity="${p.bloomArchOp * 0.85}" filter="url(#gBlur7)"/>`;
 
-  // Individual swirling filaments in the upper warped arch (24 stratified ribbons, gracefully rounded)
   for (let i = 0; i < 24; i += 1) {
     const t = i / 23;
     const rx = 54 + t * 38 + (rnd() - 0.5) * 2.0;
@@ -786,14 +772,12 @@ function renderHero(theme, stats) {
     const stroke = t < 0.24 ? 'url(#archHotU)' : 'url(#archGradU)';
     archUpperSvg += `<path${cls} d="${d}" fill="none" stroke="${stroke}" stroke-width="${f(w)}" stroke-linecap="round" opacity="${f(op)}"${dash}/>`;
   }
-  // Whisper-thin dark dust striations inside the upper arch to create authentic Interstellar banding
   for (let i = 0; i < 5; i += 1) {
     const t = 0.22 + i * 0.16;
     const d = warpedArchPath(HERO_CX, HERO_CY + 1, 54 + t * 38, 54 + t * 50, -1, 44 + t * 68, 1 + t * 2, 42);
     archUpperSvg += `<path d="${d}" fill="none" stroke="${p.dustLane}" stroke-width="${f(1.3 + i * 0.4)}" stroke-linecap="round" opacity="${f(p.dustLaneOp * 0.48)}" stroke-dasharray="${f(62 + rnd() * 88, 0)} ${f(24 + rnd() * 48, 0)}"/>`;
   }
 
-  // Individual swirling filaments in the lower warped arch (16 tighter, dimmer ribbons)
   for (let i = 0; i < 16; i += 1) {
     const t = i / 15;
     const rx = 54 + t * 30 + (rnd() - 0.5) * 1.8;
@@ -808,11 +792,9 @@ function renderHero(theme, stats) {
     archLowerSvg += `<path${cls} d="${d}" fill="none" stroke="url(#archGradL)" stroke-width="${f(w)}" stroke-linecap="round" opacity="${f(op)}"${dash}/>`;
   }
 
-  // Equatorial accretion disk: BACK half (behind shadow) and FRONT half (crossing over shadow!)
   let diskBackSvg = '';
   let diskFrontSvg = '';
 
-  // Broad turbulent disk haze (back)
   diskBackSvg += `<path d="${ellipseArcPath(HERO_CX, HERO_CY + 2, 224, 34, 180, 360)}" fill="none" stroke="url(#diskDoppler)" stroke-width="26" opacity="${p.bloomDiskOp * 0.85}" filter="url(#gBlur14)"/>`;
   for (let i = 0; i < 16; i += 1) {
     const t = i / 15;
@@ -825,13 +807,10 @@ function renderHero(theme, stats) {
     diskBackSvg += `<path class="plasma slow" d="${d}" fill="none" stroke="url(#diskDoppler)" stroke-width="${f(w)}" stroke-linecap="round" opacity="${f(op)}"${dash}/>`;
   }
 
-  // Front half volumetric base envelope + soft hot glow (drawn IN FRONT of the black hole sphere!)
   diskFrontSvg += `<path d="${ellipseArcPath(HERO_CX, HERO_CY + 2, 214, 22, 0, 180)}" fill="none" stroke="url(#diskDoppler)" stroke-width="26" opacity="${p.bloomDiskOp * 1.05}" filter="url(#gBlur14)"/>`;
   diskFrontSvg += `<path d="${ellipseArcPath(HERO_CX, HERO_CY + 2, 204, 17, 0, 180)}" fill="none" stroke="url(#diskDoppler)" stroke-width="14" opacity="${p.bloomDiskOp * 1.38}" filter="url(#gBlur5)"/>`;
-  // Dark translucent core band gives thickness & prevents it from looking like a flat glowing sticker
   diskFrontSvg += `<path d="${ellipseArcPath(HERO_CX, HERO_CY + 2, 162, 16, 8, 172)}" fill="none" stroke="${p.dustLane}" stroke-width="7.2" opacity="${p.dustLaneOp * 0.62}" filter="url(#gBlur3)"/>`;
 
-  // 34 layered swirling front plasma filaments sweeping across the event horizon!
   for (let i = 0; i < 34; i += 1) {
     const t = i / 33;
     const rx = 60 + Math.pow(t, 1.05) * 176 + (rnd() - 0.5) * 3.0;
@@ -849,17 +828,14 @@ function renderHero(theme, stats) {
     diskFrontSvg += `<path${cls} d="${d}" fill="none" stroke="${stroke}" stroke-width="${f(w)}" stroke-linecap="round" opacity="${f(op)}"${dash}/>`;
   }
 
-  // Dark dust-lane razor striations across the front accretion band (instant photorealism!)
   for (let i = 0; i < 6; i += 1) {
     const t = 0.2 + i * 0.14;
     const d = ellipseArcPath(HERO_CX, HERO_CY + 2, 66 + t * 164, 10.5 + t * 22, 6, 174, 36);
     diskFrontSvg += `<path d="${d}" fill="none" stroke="${p.dustLane}" stroke-width="${f(1.2 + rnd() * 1.3)}" stroke-linecap="round" opacity="${f(p.dustLaneOp * (0.52 + rnd() * 0.3))}" stroke-dasharray="${f(50 + rnd() * 90, 0)} ${f(22 + rnd() * 42, 0)}"/>`;
   }
 
-  // Relativistic Doppler hot flare on approaching left wing
   diskFrontSvg += `<ellipse cx="${HERO_CX - 128}" cy="${HERO_CY + 4}" rx="72" ry="6.2" fill="url(#dopplerFlare)" filter="url(#gBlur5)" opacity="${p.name === 'dark' ? 0.94 : 0.8}"/>`;
   diskFrontSvg += `<ellipse cx="${HERO_CX - 110}" cy="${HERO_CY + 3}" rx="54" ry="2.8" fill="${p.flareHot}" filter="url(#gBlur2)" opacity="${p.name === 'dark' ? 0.88 : 0.68}"/>`;
-  // Inner crisp cream edge skimming right across the bottom-front equator of the shadow
   diskFrontSvg += `<path d="${ellipseArcPath(HERO_CX, HERO_CY + 2, 106, 12, 18, 168, 30)}" fill="none" stroke="${p.filamentWhite}" stroke-width="1.3" opacity="${p.name === 'dark' ? 0.9 : 0.72}" filter="url(#gBlur1)"/>`;
 
   let css = `@keyframes pulse{0%{transform:scale(.55);opacity:.75}70%,100%{transform:scale(1.9);opacity:0}}@keyframes flow{to{stroke-dashoffset:-220}}@keyframes breathe{from{opacity:.82}to{opacity:1}}@keyframes glint{from{opacity:.55}to{opacity:.95}}${keyframes}`;
@@ -954,29 +930,22 @@ function renderHero(theme, stats) {
   <path d="M 26 40 L 26 26 L 40 26"/><path d="M 920 26 L 934 26 L 934 40"/>
   <path d="M 26 320 L 26 334 L 40 334"/><path d="M 920 334 L 934 334 L 934 320"/>
 </g>
-<g transform="translate(60 74)">
-  <circle class="beacon-ring" r="7.6" fill="none" stroke="${p.beacon}" stroke-width="1.2"/>
-  <circle class="beacon-ring b" r="7.6" fill="none" stroke="${p.beacon}" stroke-width="1.2"/>
-  <circle r="7.6" fill="none" stroke="${p.beacon}" stroke-width="1.2" opacity="0.7"/>
-  <circle r="3.4" fill="${p.beacon}"/><circle r="1.5" fill="${p.beaconCore}"/>
-</g>
-<text x="80" y="78" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" letter-spacing="2" fill="${p.eyebrowRest}" textLength="230" lengthAdjust="spacing"><tspan fill="${p.eyebrowMain}">SINGULARITY</tspan> // EVENT HORIZON</text>
 <g font-family="'Avenir Next', 'Futura', 'Century Gothic', 'Trebuchet MS', 'Segoe UI', 'Inter', 'DejaVu Sans', sans-serif" font-weight="800" fill="${p.title}">
-  <text x="56" y="140" font-size="58" letter-spacing="-1.6" textLength="336" lengthAdjust="spacingAndGlyphs">RAGHVENDRA</text>
-  <text x="56" y="198" font-size="58" letter-spacing="-1.6" textLength="182" lengthAdjust="spacingAndGlyphs">SINGH</text>
-  <circle cx="251" cy="192.5" r="5.4" fill="url(#period)"/>
+  <text x="56" y="120" font-size="58" letter-spacing="-1.6" textLength="336" lengthAdjust="spacingAndGlyphs">RAGHVENDRA</text>
+  <text x="56" y="178" font-size="58" letter-spacing="-1.6" textLength="182" lengthAdjust="spacingAndGlyphs">SINGH</text>
+  <circle cx="251" cy="172.5" r="5.4" fill="url(#period)"/>
 </g>
-<text x="56" y="226" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.15" fill="${p.subtitle}" textLength="330" lengthAdjust="spacingAndGlyphs">${escapeXml(TAGLINE)}</text>
-<path d="M 56 250 L 400 250" stroke="${p.divider}" stroke-width="1" opacity="${p.dividerOp}"/>
-<path d="M 56 250 L 86 250" stroke="${p.dividerAccent}" stroke-width="1.4"/>
+<text x="56" y="206" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.15" fill="${p.subtitle}" textLength="330" lengthAdjust="spacingAndGlyphs">${escapeXml(TAGLINE)}</text>
+<path d="M 56 230 L 400 230" stroke="${p.divider}" stroke-width="1" opacity="${p.dividerOp}"/>
+<path d="M 56 230 L 86 230" stroke="${p.dividerAccent}" stroke-width="1.4"/>
 <g font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif">
-  <text x="56" y="276" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Yearly Contributions</text>
-  <text x="184" y="276" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Active Days</text>
-  <text x="300" y="276" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Longest Streak</text>
+  <text x="56" y="256" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Yearly Contributions</text>
+  <text x="184" y="256" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Active Days</text>
+  <text x="300" y="256" font-size="10" font-weight="500" letter-spacing="0.4" fill="${p.label}">Longest Streak</text>
   <g font-size="28" font-weight="700" fill="${p.value}" letter-spacing="-0.5">
-    <text x="56" y="308">${total}</text><text x="184" y="308">${active}</text><text x="300" y="308">${streak}</text>
+    <text x="56" y="288">${total}</text><text x="184" y="288">${active}</text><text x="300" y="288">${streak}</text>
   </g>
-  <path d="M 172 264 L 172 310 M 288 264 L 288 310" stroke="${p.divider}" stroke-width="0.7" opacity="${p.sepOp}"/>
+  <path d="M 172 244 L 172 290 M 288 244 L 288 290" stroke="${p.divider}" stroke-width="0.7" opacity="${p.sepOp}"/>
 </g>
 </svg>`;
 }
@@ -1011,12 +980,13 @@ function flashKeyframes(tStart, tEnd, cycles = 6) {
 }
 
 function ghostBodyMarkup(fill, stroke, eyeFill, pupilFill, mouthFill, wavy = false) {
-  const mouth = wavy ? `<path d="M -3.2 2.2 Q -2.4 1.2 -1.6 2.2 T 0 2.2 T 1.6 2.2 T 3.2 2.2" fill="none" stroke="${mouthFill}" stroke-width="0.95" stroke-linecap="round"/>` : '';
-  return `<path d="M -6 5 L -6 -1 A 6 6 0 0 1 6 -1 L 6 5 L 4 3 L 2 5 L 0 3 L -2 5 L -4 3 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.7" stroke-linejoin="round"/><circle cx="-2.3" cy="-1.2" r="1.85" fill="${eyeFill}"/><circle cx="2.3" cy="-1.2" r="1.85" fill="${eyeFill}"/><circle cx="-1.9" cy="-1" r="0.82" fill="${pupilFill}"/><circle cx="2.7" cy="-1" r="0.82" fill="${pupilFill}"/>${mouth}`;
+  const strokeAttr = stroke && stroke !== 'none' ? ` stroke="${stroke}" stroke-width="0.7" stroke-linejoin="round"` : '';
+  const mouth = wavy ? `<path d="M -3.2 2.4 Q -2.4 1.4 -1.6 2.4 T 0 2.4 T 1.6 2.4 T 3.2 2.4" fill="none" stroke="${mouthFill}" stroke-width="0.95" stroke-linecap="round"/>` : '';
+  return `<path d="M -6 4.2 L -6 -1 A 6 6 0 0 1 6 -1 L 6 4.2 Q 4 6.6 2 4.2 Q 0 6.6 -2 4.2 Q -4 6.6 -6 4.2 Z" fill="${fill}"${strokeAttr}/><ellipse cx="-2.3" cy="-1.2" rx="2.05" ry="2.4" fill="${eyeFill}"/><ellipse cx="2.3" cy="-1.2" rx="2.05" ry="2.4" fill="${eyeFill}"/><circle cx="-1.7" cy="-0.9" r="1.0" fill="${pupilFill}"/><circle cx="2.9" cy="-0.9" r="1.0" fill="${pupilFill}"/>${mouth}`;
 }
 
 function miniGhost(cx, cy, color) {
-  return `<g transform="translate(${f(cx)} ${f(cy)}) scale(0.78)"><path d="M -6 5 L -6 -1 A 6 6 0 0 1 6 -1 L 6 5 L 4 3 L 2 5 L 0 3 L -2 5 L -4 3 Z" fill="${color}"/><circle cx="-2.3" cy="-1.2" r="1.8" fill="#FFFDF7"/><circle cx="2.3" cy="-1.2" r="1.8" fill="#FFFDF7"/><circle cx="-1.9" cy="-1" r="0.8" fill="#121110"/><circle cx="2.7" cy="-1" r="0.8" fill="#121110"/></g>`;
+  return `<g transform="translate(${f(cx)} ${f(cy)}) scale(0.78)"><path d="M -6 4.2 L -6 -1 A 6 6 0 0 1 6 -1 L 6 4.2 Q 4 6.6 2 4.2 Q 0 6.6 -2 4.2 Q -4 6.6 -6 4.2 Z" fill="${color}"/><ellipse cx="-2.3" cy="-1.2" rx="2.05" ry="2.4" fill="#FFFDF7"/><ellipse cx="2.3" cy="-1.2" rx="2.05" ry="2.4" fill="#FFFDF7"/><circle cx="-1.7" cy="-0.9" r="1.0" fill="#121110"/><circle cx="2.9" cy="-0.9" r="1.0" fill="#121110"/></g>`;
 }
 
 function pathStringFromPoints(points) {
@@ -1028,19 +998,18 @@ function renderPacman(theme, data, stats) {
   const { weeks, numWeeks } = buildCalendarWeeks(data.days, data.today);
   const thresholds = computeLevelThresholds(data.days);
 
-  // Exact unobstructed GitHub calendar layout inside double-line Pac-Man arcade frame
   const TILE = 12;
   const GAP = 3;
-  const PITCH = TILE + GAP; // 15
+  const PITCH = TILE + GAP;
   const GRID_W = numWeeks * PITCH - GAP;
   const GRID_X0 = Math.round(94 + (53 - numWeeks) * (PITCH / 2));
   const GRID_Y0 = 109;
-  const GRID_H = 7 * PITCH - GAP; // 102
+  const GRID_H = 7 * PITCH - GAP;
   const FRAME_X = 32;
   const FRAME_W = 896;
   const FRAME_Y = 78;
   const FRAME_H = 172;
-  const TUNNEL_Y = GRID_Y0 + 3 * PITCH + TILE / 2; // centered on Wednesday row
+  const TUNNEL_Y = GRID_Y0 + 3 * PITCH + TILE / 2;
 
   const cellXY = (r, c) => ({
     x: GRID_X0 + c * PITCH,
@@ -1049,7 +1018,6 @@ function renderPacman(theme, data, stats) {
     cy: GRID_Y0 + r * PITCH + TILE / 2,
   });
 
-  // Flatten all in-window days and pick the top 4 real peak days as Power Pellets
   const allCells = [];
   for (const col of weeks) {
     for (const day of col) {
@@ -1063,7 +1031,6 @@ function renderPacman(theme, data, stats) {
   const powerDays = peakCandidates.slice(0, 4);
   const powerKeySet = new Set(powerDays.map((d) => `${d.r},${d.c}`));
 
-  // Build month labels aligned to the exact first week column starting each month (exact GitHub behavior!)
   const monthLabels = [];
   for (let c = 0; c < numWeeks; c += 1) {
     const firstDay = weeks[c].find((d) => d.inWindow && d.date.endsWith('-01'));
@@ -1072,7 +1039,6 @@ function renderPacman(theme, data, stats) {
       monthLabels.push({ col: c, label: MONTHS[m] });
     }
   }
-  // Drop a colliding label only if two month starts sit within 1 column of each other
   const filteredMonths = [];
   for (let i = 0; i < monthLabels.length; i += 1) {
     const cur = monthLabels[i];
@@ -1084,7 +1050,6 @@ function renderPacman(theme, data, stats) {
     .map(({ col, label }) => `<text x="${GRID_X0 + col * PITCH}" y="${GRID_Y0 - 9}" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="${p.sub}">${label}</text>`)
     .join('');
 
-  // GitHub-style weekday axis (MON / WED / FRI)
   const weekdayMarkup = [
     [1, 'MON'],
     [3, 'WED'],
@@ -1093,13 +1058,9 @@ function renderPacman(theme, data, stats) {
     .map(([row, label]) => `<text x="${GRID_X0 - 9}" y="${cellXY(row, 0).cy + 2.8}" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="7.6" font-weight="600" letter-spacing="0.5" fill="${p.sub}">${label}</text>`)
     .join('');
 
-  // Build a smooth, iconic Pac-Man arcade sweep path through the REAL contribution calendar!
-  // Starts at the left warp tunnel -> sweeps row 3 across to the busiest cluster -> weaves cleanly across rows
-  // visiting active months & triggering real power pellets -> exits right warp tunnel cleanly!
   const tunnelLeft = { x: FRAME_X + 6, y: TUNNEL_Y };
   const tunnelRight = { x: FRAME_X + FRAME_W - 6, y: TUNNEL_Y };
 
-  // Dynamic sweep row order: row 3 (center) -> down to row 5 -> up through row 2/1 -> finish row 3 exit right
   const pacWaypoints = [
     tunnelLeft,
     cellXY(3, 0),
@@ -1113,7 +1074,6 @@ function renderPacman(theme, data, stats) {
     cellXY(3, numWeeks - 1),
     tunnelRight,
   ];
-  // Compute cumulative arc lengths so every cell's exact eat timestamp lines up with Pac-Man's position!
   const segLengths = [];
   let totalLen = 0;
   for (let i = 0; i < pacWaypoints.length - 1; i += 1) {
@@ -1130,7 +1090,6 @@ function renderPacman(theme, data, stats) {
   const pacPoints = pacWaypoints.map((pt) => ({ x: pt.cx ?? pt.x, y: pt.cy ?? pt.y }));
   const pacPath = pathStringFromPoints(pacPoints);
 
-  // Map every tile hit along the path to its exact normalized time t in [0, 1]
   const eatTimeByKey = new Map();
   let accLen = 0;
   for (let i = 0; i < pacPoints.length - 1; i += 1) {
@@ -1153,7 +1112,6 @@ function renderPacman(theme, data, stats) {
     accLen += len;
   }
 
-  // Trigger power-up mode when Pac-Man crosses the first peak cluster (~t = 0.42..0.48)
   const powerCheckCols = powerDays.map((d) => eatTimeByKey.get(`${d.r},${d.c}`)).filter((t) => t !== undefined).sort((a, b) => a - b);
   const tPower = powerCheckCols.length ? Math.max(0.24, Math.min(0.52, powerCheckCols[0])) : 0.42;
   const tEat1 = Math.min(0.68, tPower + 0.14);
@@ -1161,7 +1119,6 @@ function renderPacman(theme, data, stats) {
   const tFrightEnd = Math.min(0.92, tPower + 0.4);
   const tFlashStart = tFrightEnd - 0.11;
 
-  // Interpolate Pac-Man position at exact normalized time t (for ghost chase/eat intercepts)
   const pointAtT = (tTarget) => {
     const dTarget = tTarget * totalLen;
     let cur = 0;
@@ -1182,8 +1139,6 @@ function renderPacman(theme, data, stats) {
   const eatPt1 = pointAtT(tEat1);
   const eatPt2 = pointAtT(tEat2);
 
-  // Render ALL 365 real GitHub contribution tiles!
-  // Static base layer stays faintly visible as eaten-tile outlines so even mid-animation the real graph shape persists.
   const tileOutlines = [];
   const liveTiles = [];
   const stillTiles = [];
@@ -1195,16 +1150,12 @@ function renderPacman(theme, data, stats) {
     const isPower = powerKeySet.has(key);
     const eatT = eatTimeByKey.get(key);
 
-    // Subtle recessed outline visible underneath when Pac-Man eats a tile
     tileOutlines.push(`<rect x="${x}" y="${y}" width="${TILE}" height="${TILE}" rx="2.6" fill="${p.eatenFill}" stroke="${day.level > 0 ? style.stroke : p.eatenStroke}" stroke-opacity="${day.level > 0 ? 0.35 : 0.4}" stroke-width="0.7"/>`);
 
-    // Full vibrant real contribution tile markup
     let tileInner = '';
     if (day.level === 0) {
-      // Quiet day: clean recessed cell + tiny faint Pac-Man dot
       tileInner = `<rect x="${x}" y="${y}" width="${TILE}" height="${TILE}" rx="2.6" fill="${style.fill}" stroke="${style.stroke}" stroke-width="0.65"/><circle cx="${cx}" cy="${cy}" r="0.95" fill="${p.quietDot}" opacity="0.45"/>`;
     } else if (isPower) {
-      // Real peak contribution day -> Power Pellet glow tile! (exclusively on top 4 peak days)
       const delay = -f(((day.c * 0.37 + day.r * 0.61) % 1.6), 2);
       tileInner = `<g class="power-pellet" style="animation-delay:${delay}s"><rect x="${x - 1.2}" y="${y - 1.2}" width="${TILE + 2.4}" height="${TILE + 2.4}" rx="3.8" fill="${p.powerRing}" opacity="0.32"/><rect x="${x}" y="${y}" width="${TILE}" height="${TILE}" rx="2.6" fill="${style.fill}" stroke="${style.stroke}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="2.7" fill="${p.powerCore}" opacity="0.95"/></g>`;
     } else {
@@ -1223,7 +1174,6 @@ function renderPacman(theme, data, stats) {
     }
   }
 
-  // 4 Project Ghosts patrolling the real contribution calendar (no ghost pen box covering July!)
   const ghostColor = (project) => (theme === 'dark' ? project.ghostDark : project.ghostLight);
   const ghostConfigs = [
     {
@@ -1291,7 +1241,7 @@ ${bodyMotion}
 <g class="ghost-bob" style="animation-delay:-${ghost.delay}s">
   <g transform="scale(1.02)">
     <ellipse cx="0" cy="4.4" rx="7" ry="2.1" fill="${color}" opacity="0.24" filter="url(#blur3)"/>
-    <g class="ghost-normal" opacity="1">${normalAnim}${ghostBodyMarkup(color, p.bone, p.bone, p.bg2, p.bone, false)}</g>
+    <g class="ghost-normal" opacity="1">${normalAnim}${ghostBodyMarkup(color, 'none', '#FFFFFF', '#121110', '#FFFFFF', false)}</g>
     <g class="ghost-fright" opacity="0">${frightAnim}${ghostBodyMarkup(p.fright, p.frightStroke, p.frightEye, p.frightEye, p.frightMouth, true)}${flashMarkup}</g>
   </g>
 </g>
@@ -1301,11 +1251,11 @@ ${eyesMarkup}`;
 
   const stillGhostMarkup = ghostConfigs.map((ghost) => {
     const color = ghostColor(ghost.project);
-    return `<g transform="translate(${f(ghost.stillPos.cx)} ${f(ghost.stillPos.cy)})"><g transform="scale(1.02)"><ellipse cx="0" cy="4.4" rx="7" ry="2.1" fill="${color}" opacity="0.24"/><g>${ghostBodyMarkup(color, p.bone, p.bone, p.bg2, p.bone, false)}</g></g></g>`;
+    return `<g transform="translate(${f(ghost.stillPos.cx)} ${f(ghost.stillPos.cy)})"><g transform="scale(1.02)"><ellipse cx="0" cy="4.4" rx="7" ry="2.1" fill="${color}" opacity="0.24"/><g>${ghostBodyMarkup(color, 'none', '#FFFFFF', '#121110', '#FFFFFF', false)}</g></g></g>`;
   }).join('');
 
   const stillPacmanPos = cellXY(3, 1);
-  const stillPacmanMarkup = `<g transform="translate(${f(stillPacmanPos.cx)} ${f(stillPacmanPos.cy)})"><circle cx="0" cy="0" r="9.4" fill="${p.pacGlow}" opacity="0.32"/><path d="M 0 0 L 6.3 -3.35 A 7.1 7.1 0 1 0 6.3 3.35 Z" fill="${p.pacFill}" stroke="${p.pacStroke}" stroke-width="0.7" stroke-linejoin="round"/><circle cx="1.6" cy="-2.7" r="0.85" fill="${p.pacEye}"/></g>`;
+  const stillPacmanMarkup = `<g transform="translate(${f(stillPacmanPos.cx)} ${f(stillPacmanPos.cy)})" filter="url(#pacGlow)"><path d="M 0 0 L 5.8 -5.8 A 8.2 8.2 0 1 0 5.8 5.8 Z" fill="url(#pacGrad)" stroke="none"/></g>`;
 
   const popMarkup = ghostConfigs.filter((g) => g.eaten).map((ghost) => {
     const pt = ghost.route[ghost.route.length - 1];
@@ -1319,14 +1269,12 @@ ${opacityAnimation(`0;${f(ghost.tEat - 0.0005, 4)};${f(ghost.tEat, 4)};${f(tPopE
 </g>`;
   }).join('');
 
-  // GitHub-authentic intensity legend ("Less [0][1][2][3][4] More")
   const legStartX = GRID_X0 + GRID_W - 108;
   const legY = GRID_Y0 + GRID_H + 13;
   const legTiles = [0, 1, 2, 3, 4]
     .map((lvl, idx) => `<rect x="${legStartX + idx * 14}" y="${legY}" width="10" height="10" rx="2" fill="${p.lvl[lvl].fill}" stroke="${p.lvl[lvl].stroke}" stroke-width="0.65"/>`)
     .join('');
 
-  // Double-line classic Pac-Man neon border with open left & right warp tunnels centered on WED row!
   const xL = FRAME_X;
   const xR = FRAME_X + FRAME_W;
   const yT = FRAME_Y;
@@ -1339,7 +1287,6 @@ ${opacityAnimation(`0;${f(ghost.tEat - 0.0005, 4)};${f(ghost.tEat, 4)};${f(tPopE
     `M ${xR} ${gapBot} V ${yB - rC} Q ${xR} ${yB} ${xR - rC} ${yB} H ${xL + rC} Q ${xL} ${yB} ${xL} ${yB - rC} V ${gapBot}`,
   ].join(' ');
 
-  // Top languages bonus bar
   const langList = data.languages.map((language, index) => ({ ...language, color: languageColor(theme, language.name, index) }));
   const langBarX = 508;
   const langBarY = 294;
@@ -1387,7 +1334,8 @@ ${opacityAnimation(`0;${f(ghost.tEat - 0.0005, 4)};${f(ghost.tEat, 4)};${f(tPopE
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="${p.scan}"/></pattern>
 <filter id="borderGlow" filterUnits="userSpaceOnUse" x="18" y="64" width="924" height="202"><feGaussianBlur stdDeviation="2.8"/></filter>
 <filter id="blur3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter>
-<filter id="pacGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="pacGrad" cx="0.35" cy="0.3" r="0.72"><stop offset="0" stop-color="${p.pacGrad0}"/><stop offset="0.55" stop-color="${p.pacGrad1}"/><stop offset="1" stop-color="${p.pacGrad2}"/></radialGradient>
+<filter id="pacGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope="0.45"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="boardClip"><rect width="960" height="384"/></clipPath>
 </defs>
 <style>
@@ -1460,11 +1408,9 @@ text { text-rendering: geometricPrecision; }
   <g class="live-tiles">${liveTiles.join('')}</g>
   <g class="ghosts">${ghostMarkup}</g>
   <g class="pacman" filter="url(#pacGlow)">
-    <circle cx="0" cy="0" r="9.4" fill="${p.pacGlow}" opacity="0.32"/>
-    <path d="M 0 0 L 6.3 -3.35 A 7.1 7.1 0 1 0 6.3 3.35 Z" fill="${p.pacFill}" stroke="${p.pacStroke}" stroke-width="0.7" stroke-linejoin="round">
-      <animate attributeName="d" dur="0.36s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" values="M 0 0 L 6.3 -3.35 A 7.1 7.1 0 1 0 6.3 3.35 Z;M 0 0 L 7.05 -0.45 A 7.1 7.1 0 1 0 7.05 0.45 Z;M 0 0 L 6.3 -3.35 A 7.1 7.1 0 1 0 6.3 3.35 Z"/>
+    <path d="M 0 0 L 5.8 -5.8 A 8.2 8.2 0 1 0 5.8 5.8 Z" fill="url(#pacGrad)" stroke="none">
+      <animate attributeName="d" dur="0.22s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" values="M 0 0 L 5.8 -5.8 A 8.2 8.2 0 1 0 5.8 5.8 Z;M 0 0 L 8.15 -0.35 A 8.2 8.2 0 1 0 8.15 0.35 Z;M 0 0 L 5.8 -5.8 A 8.2 8.2 0 1 0 5.8 5.8 Z"/>
     </path>
-    <circle cx="1.6" cy="-2.7" r="0.85" fill="${p.pacEye}"/>
     <animateMotion dur="${PAC_LOOP_SECONDS}s" repeatCount="indefinite" rotate="auto" path="${pacPath}"/>
   </g>
   <g class="score-pops">${popMarkup}</g>
@@ -1521,36 +1467,6 @@ ${linkIcon(link.slug, accent)}
 </svg>`;
 }
 
-function renderProjectCard(theme, project) {
-  const p = CARD_PALETTES[theme];
-  const accent = theme === 'dark' ? project.accentDark : project.accentLight;
-  const idBase = `${project.slug}-${theme}`;
-  const pillW = project.pill === 'REPO' ? 50 : 48;
-  const pillX = 440 - pillW;
-  const pillTextX = pillX + pillW / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 118" width="460" height="118" role="img" aria-label="${escapeXml(`${project.name} — ${project.cardBlurb}`)}">
-<defs>
-<linearGradient id="cardBg-${idBase}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>
-<radialGradient id="cardGlow-${idBase}" gradientUnits="userSpaceOnUse" cx="28" cy="22" r="210"><stop offset="0" stop-color="${accent}" stop-opacity="${p.glowOp}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
-<clipPath id="cardClip-${idBase}"><rect x="0.5" y="0.5" width="459" height="117" rx="9.5"/></clipPath>
-</defs>
-<g clip-path="url(#cardClip-${idBase})">
-<rect x="0.5" y="0.5" width="459" height="117" rx="9.5" fill="url(#cardBg-${idBase})"/>
-<rect x="0" y="0" width="460" height="118" fill="url(#cardGlow-${idBase})"/>
-<rect x="0" y="0" width="2" height="118" fill="${accent}"/>
-</g>
-<rect x="0.5" y="0.5" width="459" height="117" rx="9.5" fill="none" stroke="${p.border}" stroke-opacity="${p.borderOp}" stroke-width="1"/>
-<text x="20" y="27" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="${accent}">${escapeXml(project.id)}</text>
-<rect x="${pillX}" y="13.5" width="${pillW}" height="19" rx="9.5" fill="${p.pillBg}" stroke="${accent}" stroke-opacity="${p.pillBorderOp}" stroke-width="0.9"/>
-<text x="${pillTextX}" y="26.2" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" letter-spacing="0.8" fill="${accent}">${escapeXml(project.pill)} ↗</text>
-<text x="20" y="52.5" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="${p.text}">${escapeXml(project.name)}</text>
-<text x="20" y="73" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="${p.muted}">${escapeXml(project.cardBlurb)}</text>
-<path d="M 20 88 H 440" stroke="${p.border}" stroke-width="0.8" stroke-opacity="${p.dividerOp}"/>
-<circle cx="23.5" cy="102" r="2.5" fill="${accent}"/>
-<text x="32" y="105.2" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="500" letter-spacing="0.25" fill="${p.dim}">${escapeXml(project.stack)}</text>
-</svg>`;
-}
-
 function renderTechChip(theme, tech) {
   const p = CARD_PALETTES[theme];
   const dot = theme === 'dark' ? tech.dark : tech.light;
@@ -1571,21 +1487,14 @@ function pictureLink(href, darkSrc, lightSrc, alt, attrs) {
 function buildReadme(data, stats) {
   const heroAlt = `${NAME} — Singularity hero: ${formatNumber(stats.total)} contributions across ${stats.activeDays} active days, longest streak ${stats.longestStreak} days`;
   const pacAlt = `${NAME} — Pac-Man contribution graph: ${formatNumber(stats.total)} contributions, ${stats.activeDays} active days, best day ${stats.bestCount} on ${shortDate(stats.bestDay.date)}, longest streak ${stats.longestStreak} days`;
-  const linkRow = LINK_CARDS.map((link) => pictureLink(
+  const linkRow = LINK_CARDS.map((link) => `  ${pictureLink(
     link.href,
     `assets/links/${link.slug}-dark.svg`,
     `assets/links/${link.slug}-light.svg`,
     link.label,
     `height="36"`,
-  )).join('&nbsp;&nbsp;');
-  const buildCardTag = (project) => pictureLink(
-    project.url,
-    `assets/cards/${project.slug}-dark.svg`,
-    `assets/cards/${project.slug}-light.svg`,
-    `${project.name} — ${project.cardBlurb}`,
-    `width="48.5%"`,
-  );
-  const stackChips = TECH_STACK.map((tech) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/${tech.slug}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack/${tech.slug}-light.svg"><img src="assets/stack/${tech.slug}-light.svg" alt="${escapeXml(tech.label)}" height="30"></picture>`).join('&nbsp;');
+  )}`).join('\n');
+  const stackChips = TECH_STACK.map((tech) => `  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/${tech.slug}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack/${tech.slug}-light.svg"><img src="assets/stack/${tech.slug}-light.svg" alt="${escapeXml(tech.label)}" height="30"></picture>`).join('\n');
   const lines = [
     `<p align="center">`,
     `  <picture>`,
@@ -1596,10 +1505,14 @@ function buildReadme(data, stats) {
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${linkRow}`,
+    linkRow,
     `</p>`,
     ``,
-    `> Building full-stack, AI & systems software with an editorial eye — fast UIs, sharp models, calm tools.<br>**Now building:** Pulse, KeyPulse & CodeForge.`,
+    `### Tech Stack`,
+    ``,
+    `<p align="center">`,
+    stackChips,
+    `</p>`,
     ``,
     `<p align="center">`,
     `  <picture>`,
@@ -1607,24 +1520,6 @@ function buildReadme(data, stats) {
     `    <source media="(prefers-color-scheme: light)" srcset="assets/pacman-board-light.svg">`,
     `    <img src="assets/pacman-board-light.svg" alt="${escapeXml(pacAlt)}" width="100%">`,
     `  </picture>`,
-    `</p>`,
-    ``,
-    `### Featured Builds`,
-    ``,
-    `<p align="center">`,
-    `  ${buildCardTag(PROJECTS[0])}&nbsp;&nbsp;${buildCardTag(PROJECTS[1])}`,
-    `</p>`,
-    `<p align="center">`,
-    `  ${buildCardTag(PROJECTS[2])}&nbsp;&nbsp;${buildCardTag(PROJECTS[3])}`,
-    `</p>`,
-    `<p align="center">`,
-    `  ${buildCardTag(PROJECTS[4])}`,
-    `</p>`,
-    ``,
-    `### Tech Stack`,
-    ``,
-    `<p align="center">`,
-    `  ${stackChips}`,
     `</p>`,
     ``,
     `<p align="center"><sub>Profile telemetry refreshes daily from live GitHub data.</sub></p>`,
@@ -1640,11 +1535,9 @@ async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const assetsDir = path.join(root, 'assets');
   const linksDir = path.join(assetsDir, 'links');
-  const cardsDir = path.join(assetsDir, 'cards');
   const stackDir = path.join(assetsDir, 'stack');
   fs.mkdirSync(assetsDir, { recursive: true });
   fs.mkdirSync(linksDir, { recursive: true });
-  fs.mkdirSync(cardsDir, { recursive: true });
   fs.mkdirSync(stackDir, { recursive: true });
   const outputs = {
     'singularity-hero-dark.svg': renderHero('dark', stats),
@@ -1658,10 +1551,6 @@ async function main() {
   for (const link of LINK_CARDS) {
     fs.writeFileSync(path.join(linksDir, `${link.slug}-dark.svg`), renderLinkCard('dark', link));
     fs.writeFileSync(path.join(linksDir, `${link.slug}-light.svg`), renderLinkCard('light', link));
-  }
-  for (const project of PROJECTS) {
-    fs.writeFileSync(path.join(cardsDir, `${project.slug}-dark.svg`), renderProjectCard('dark', project));
-    fs.writeFileSync(path.join(cardsDir, `${project.slug}-light.svg`), renderProjectCard('light', project));
   }
   for (const tech of TECH_STACK) {
     fs.writeFileSync(path.join(stackDir, `${tech.slug}-dark.svg`), renderTechChip('dark', tech));
