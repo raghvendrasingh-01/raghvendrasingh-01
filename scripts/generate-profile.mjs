@@ -15,12 +15,71 @@ const LINKS = {
   email: 'mailto:raghvendrasingh1811@gmail.com',
 };
 const PROJECTS = [
-  { id: 'MSN-01', name: 'Pulse', repo: 'https://github.com/raghvendrasingh-01/pulse', live: 'https://pulse-one-cyan.vercel.app/', blurb: 'AI Chief of Staff with Deadline Radar and calendar bin-packing.', stack: 'Next.js 16 · FastAPI · Supabase · Clerk', ghost: 'Pulse', ghostRole: 'AI CHIEF OF STAFF', ghostDark: '#FF5A36', ghostLight: '#D9431E' },
-  { id: 'MSN-02', name: 'KeyPulse', repo: 'https://github.com/raghvendrasingh-01/typing-speed-test', live: 'https://typing-speed-test-gilt-omega.vercel.app/', blurb: 'Editorial adaptive typing studio with 7 console inks and Web Audio switches.', stack: 'React 18 · TypeScript · Motion · Web Audio', ghost: 'KeyPulse', ghostRole: 'ADAPTIVE TYPING STUDIO', ghostDark: '#00CEA8', ghostLight: '#008B72' },
-  { id: 'MSN-03', name: 'CodeForge', repo: 'https://github.com/raghvendrasingh-01/CodeForge', live: '', blurb: 'Vim-inspired modal terminal text editor in modern C++17.', stack: 'C++17 · POSIX Terminal · Systems', ghost: 'CodeForge', ghostRole: 'C++17 TERMINAL EDITOR', ghostDark: '#E8B86D', ghostLight: '#A86F1F' },
-  { id: 'MSN-04', name: 'Resume AI', repo: 'https://github.com/raghvendrasingh-01/resume-screening-system', live: 'https://resume-screening-system-omega.vercel.app/', blurb: 'Semantic NLP matcher and multi-model RAG career coach.', stack: 'FastAPI · sentence-transformers · OpenRouter · React', ghost: 'Resume AI', ghostRole: 'RAG CAREER COACH', ghostDark: '#FF5C8A', ghostLight: '#C63B68' },
-  { id: 'MSN-05', name: '3D Spatial Portfolio', repo: 'https://github.com/raghvendrasingh-01/raghvendrasingh-01.github.io', live: 'https://raghvendrasingh-01.github.io/', blurb: 'Interactive 3D Desktop OS, WebGL paper-crumple stages and Black/White Hole tunnel.', stack: 'Three.js · React Three Fiber · TypeScript', ghost: '', ghostRole: '', ghostDark: '', ghostLight: '' },
+  { id: 'MSN-01', slug: 'pulse', name: 'Pulse', repo: 'https://github.com/raghvendrasingh-01/pulse', live: 'https://pulse-one-cyan.vercel.app/', url: 'https://pulse-one-cyan.vercel.app/', pill: 'LIVE', blurb: 'AI Chief of Staff with Deadline Radar and calendar bin-packing.', cardBlurb: 'AI Chief of Staff · Deadline Radar & calendar bin-packing', stack: 'Next.js 16 · FastAPI · Supabase · Clerk', accentDark: '#FF7A1A', accentLight: '#D95B00', ghost: 'Pulse', ghostRole: 'AI CHIEF OF STAFF', ghostDark: '#FF5A36', ghostLight: '#D9431E' },
+  { id: 'MSN-02', slug: 'keypulse', name: 'KeyPulse', repo: 'https://github.com/raghvendrasingh-01/typing-speed-test', live: 'https://typing-speed-test-gilt-omega.vercel.app/', url: 'https://typing-speed-test-gilt-omega.vercel.app/', pill: 'LIVE', blurb: 'Editorial adaptive typing studio with 7 console inks and Web Audio switches.', cardBlurb: 'Editorial adaptive typing studio · 7 inks & Web Audio switches', stack: 'React 18 · TypeScript · Motion', accentDark: '#00CEA8', accentLight: '#008B72', ghost: 'KeyPulse', ghostRole: 'ADAPTIVE TYPING STUDIO', ghostDark: '#00CEA8', ghostLight: '#008B72' },
+  { id: 'MSN-03', slug: 'codeforge', name: 'CodeForge', repo: 'https://github.com/raghvendrasingh-01/CodeForge', live: '', url: 'https://github.com/raghvendrasingh-01/CodeForge', pill: 'REPO', blurb: 'Vim-inspired modal terminal text editor in modern C++17.', cardBlurb: 'Vim-inspired modal terminal text editor in modern C++17', stack: 'C++17 · POSIX Terminal · Systems', accentDark: '#E8B86D', accentLight: '#A86F1F', ghost: 'CodeForge', ghostRole: 'C++17 TERMINAL EDITOR', ghostDark: '#E8B86D', ghostLight: '#A86F1F' },
+  { id: 'MSN-04', slug: 'resume-ai', name: 'Resume AI', repo: 'https://github.com/raghvendrasingh-01/resume-screening-system', live: 'https://resume-screening-system-omega.vercel.app/', url: 'https://resume-screening-system-omega.vercel.app/', pill: 'LIVE', blurb: 'Semantic NLP matcher and multi-model RAG career coach.', cardBlurb: 'Semantic NLP matcher & multi-model RAG career coach', stack: 'FastAPI · NLP · OpenRouter · React', accentDark: '#F472B6', accentLight: '#C63B68', ghost: 'Resume AI', ghostRole: 'RAG CAREER COACH', ghostDark: '#FF5C8A', ghostLight: '#C63B68' },
+  { id: 'MSN-05', slug: 'portfolio-3d', name: '3D Spatial Portfolio', repo: 'https://github.com/raghvendrasingh-01/raghvendrasingh-01.github.io', live: 'https://raghvendrasingh-01.github.io/', url: 'https://raghvendrasingh-01.github.io/', pill: 'LIVE', blurb: 'Interactive 3D Desktop OS, WebGL paper-crumple stages and Black/White Hole tunnel.', cardBlurb: 'Interactive 3D Desktop OS, paper-crumple stages & Singularity', stack: 'Three.js · R3F · TypeScript', accentDark: '#FF7A1A', accentLight: '#D95B00', ghost: '', ghostRole: '', ghostDark: '', ghostLight: '' },
 ];
+
+const LINK_CARDS = [
+  { slug: 'portfolio', label: 'Portfolio', href: LINKS.portfolio, accentDark: '#FF7A1A', accentLight: '#D95B00', width: 124 },
+  { slug: 'linkedin', label: 'LinkedIn', href: LINKS.linkedin, accentDark: '#E8B86D', accentLight: '#A86F1F', width: 118 },
+  { slug: 'leetcode', label: 'LeetCode', href: LINKS.leetcode, accentDark: '#FF7A1A', accentLight: '#D95B00', width: 126 },
+  { slug: 'codeforces', label: 'Codeforces', href: LINKS.codeforces, accentDark: '#00CEA8', accentLight: '#008B72', width: 138 },
+  { slug: 'email', label: 'Email', href: LINKS.email, accentDark: '#F5F0E6', accentLight: '#121110', width: 100 },
+];
+
+const TECH_STACK = [
+  { slug: 'cpp17', label: 'C++17', dark: '#FF9A3D', light: '#C9741A' },
+  { slug: 'typescript', label: 'TypeScript', dark: '#FF7A1A', light: '#D95B00' },
+  { slug: 'python', label: 'Python', dark: '#00CEA8', light: '#008B72' },
+  { slug: 'java', label: 'Java', dark: '#E8B86D', light: '#A86F1F' },
+  { slug: 'react', label: 'React', dark: '#00CEA8', light: '#008B72' },
+  { slug: 'nextjs', label: 'Next.js', dark: '#F5F0E6', light: '#121110' },
+  { slug: 'threejs', label: 'Three.js', dark: '#E8B86D', light: '#A86F1F' },
+  { slug: 'tailwind-css', label: 'Tailwind CSS', dark: '#00CEA8', light: '#008B72' },
+  { slug: 'fastapi', label: 'FastAPI', dark: '#00CEA8', light: '#008B72' },
+  { slug: 'nodejs', label: 'Node.js', dark: '#E8B86D', light: '#A86F1F' },
+  { slug: 'supabase', label: 'Supabase', dark: '#00CEA8', light: '#008B72' },
+  { slug: 'postgresql', label: 'PostgreSQL', dark: '#E8B86D', light: '#A86F1F' },
+  { slug: 'docker', label: 'Docker', dark: '#F472B6', light: '#C63B68' },
+  { slug: 'linux', label: 'Linux', dark: '#FF7A1A', light: '#D95B00' },
+  { slug: 'git', label: 'Git', dark: '#FF7A1A', light: '#D95B00' },
+];
+
+const CARD_PALETTES = {
+  dark: {
+    bg0: '#161412',
+    bg1: '#11100F',
+    chipBg: '#121110',
+    border: '#E8B86D',
+    borderOp: 0.22,
+    chipBorderOp: 0.2,
+    text: '#F5F0E6',
+    muted: '#B8B0A4',
+    dim: '#8E8579',
+    pillBg: '#1B1815',
+    pillBorderOp: 0.42,
+    dividerOp: 0.16,
+    glowOp: 0.11,
+  },
+  light: {
+    bg0: '#FAF6F0',
+    bg1: '#EFE9DE',
+    chipBg: '#F6F2EA',
+    border: '#9A6B22',
+    borderOp: 0.28,
+    chipBorderOp: 0.26,
+    text: '#121110',
+    muted: '#5A534A',
+    dim: '#6E655A',
+    pillBg: '#ECE6DA',
+    pillBorderOp: 0.45,
+    dividerOp: 0.2,
+    glowOp: 0.08,
+  },
+};
 
 const DAY_MS = 86400000;
 const PAC_LOOP_SECONDS = 30;
@@ -1427,20 +1486,106 @@ text { text-rendering: geometricPrecision; }
 </svg>`;
 }
 
+function linkIcon(slug, color) {
+  if (slug === 'portfolio') {
+    return `<circle cx="19" cy="18" r="5.6" fill="none" stroke="${color}" stroke-width="1.35"/><ellipse cx="19" cy="18" rx="8" ry="2.5" transform="rotate(-24 19 18)" fill="none" stroke="${color}" stroke-width="1" opacity="0.85"/><circle cx="19" cy="18" r="1.7" fill="${color}"/>`;
+  }
+  if (slug === 'linkedin') {
+    return `<rect x="12.5" y="11.5" width="13" height="13" rx="2.6" fill="none" stroke="${color}" stroke-width="1.35"/><circle cx="16.1" cy="15.3" r="1.05" fill="${color}"/><path d="M 16.1 17.6 V 21.4 M 19.1 21.4 V 18.9 C 19.1 17.5 21.8 17.4 21.8 19 V 21.4" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round"/>`;
+  }
+  if (slug === 'leetcode') {
+    return `<path d="M 16.4 13.6 L 12.6 18 L 16.4 22.4 M 21.6 13.6 L 25.4 18 L 21.6 22.4" fill="none" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 19.8 13 L 18.2 23" fill="none" stroke="${color}" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>`;
+  }
+  if (slug === 'codeforces') {
+    return `<rect x="12.5" y="18.2" width="3" height="6.2" rx="1" fill="${color}" opacity="0.72"/><rect x="17.5" y="13.2" width="3" height="11.2" rx="1" fill="${color}"/><rect x="22.5" y="16" width="3" height="8.4" rx="1" fill="${color}" opacity="0.85"/>`;
+  }
+  return `<rect x="12.2" y="12.8" width="13.6" height="10.4" rx="2" fill="none" stroke="${color}" stroke-width="1.35"/><path d="M 13.2 14 L 19 18.6 L 24.8 14" fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function renderLinkCard(theme, link) {
+  const p = CARD_PALETTES[theme];
+  const accent = theme === 'dark' ? link.accentDark : link.accentLight;
+  const w = link.width;
+  const h = 36;
+  const bgId = `linkBg-${link.slug}-${theme}`;
+  const arrowX = w - 13;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escapeXml(link.label)}">
+<defs>
+<linearGradient id="${bgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="7.5" fill="url(#${bgId})" stroke="${p.border}" stroke-opacity="${p.borderOp}" stroke-width="1"/>
+<rect x="1" y="1" width="${w - 2}" height="1" rx="0.5" fill="${accent}" opacity="0.22"/>
+${linkIcon(link.slug, accent)}
+<text x="33" y="22.2" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.1" fill="${p.text}">${escapeXml(link.label)}</text>
+<text x="${arrowX}" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="${accent}" opacity="0.9">↗</text>
+</svg>`;
+}
+
+function renderProjectCard(theme, project) {
+  const p = CARD_PALETTES[theme];
+  const accent = theme === 'dark' ? project.accentDark : project.accentLight;
+  const idBase = `${project.slug}-${theme}`;
+  const pillW = project.pill === 'REPO' ? 50 : 48;
+  const pillX = 440 - pillW;
+  const pillTextX = pillX + pillW / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 118" width="460" height="118" role="img" aria-label="${escapeXml(`${project.name} — ${project.cardBlurb}`)}">
+<defs>
+<linearGradient id="cardBg-${idBase}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.bg0}"/><stop offset="1" stop-color="${p.bg1}"/></linearGradient>
+<radialGradient id="cardGlow-${idBase}" gradientUnits="userSpaceOnUse" cx="28" cy="22" r="210"><stop offset="0" stop-color="${accent}" stop-opacity="${p.glowOp}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+<clipPath id="cardClip-${idBase}"><rect x="0.5" y="0.5" width="459" height="117" rx="9.5"/></clipPath>
+</defs>
+<g clip-path="url(#cardClip-${idBase})">
+<rect x="0.5" y="0.5" width="459" height="117" rx="9.5" fill="url(#cardBg-${idBase})"/>
+<rect x="0" y="0" width="460" height="118" fill="url(#cardGlow-${idBase})"/>
+<rect x="0" y="0" width="2" height="118" fill="${accent}"/>
+</g>
+<rect x="0.5" y="0.5" width="459" height="117" rx="9.5" fill="none" stroke="${p.border}" stroke-opacity="${p.borderOp}" stroke-width="1"/>
+<text x="20" y="27" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="${accent}">${escapeXml(project.id)}</text>
+<rect x="${pillX}" y="13.5" width="${pillW}" height="19" rx="9.5" fill="${p.pillBg}" stroke="${accent}" stroke-opacity="${p.pillBorderOp}" stroke-width="0.9"/>
+<text x="${pillTextX}" y="26.2" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" letter-spacing="0.8" fill="${accent}">${escapeXml(project.pill)} ↗</text>
+<text x="20" y="52.5" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="${p.text}">${escapeXml(project.name)}</text>
+<text x="20" y="73" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="11.2" font-weight="400" fill="${p.muted}">${escapeXml(project.cardBlurb)}</text>
+<path d="M 20 88 H 440" stroke="${p.border}" stroke-width="0.8" stroke-opacity="${p.dividerOp}"/>
+<circle cx="23.5" cy="102" r="2.5" fill="${accent}"/>
+<text x="32" y="105.2" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="500" letter-spacing="0.25" fill="${p.dim}">${escapeXml(project.stack)}</text>
+</svg>`;
+}
+
+function renderTechChip(theme, tech) {
+  const p = CARD_PALETTES[theme];
+  const dot = theme === 'dark' ? tech.dark : tech.light;
+  const h = 30;
+  const w = Math.ceil(32 + tech.label.length * 7.2 + 8);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escapeXml(tech.label)}">
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="5.5" fill="${p.chipBg}" stroke="${p.border}" stroke-opacity="${p.chipBorderOp}" stroke-width="1"/>
+<circle cx="13" cy="15" r="4.6" fill="${dot}" opacity="0.16"/>
+<circle cx="13" cy="15" r="2.5" fill="${dot}"/>
+<text x="23" y="18.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="600" letter-spacing="0.2" fill="${p.text}">${escapeXml(tech.label)}</text>
+</svg>`;
+}
+
+function pictureLink(href, darkSrc, lightSrc, alt, attrs) {
+  return `<a href="${href}"><picture><source media="(prefers-color-scheme: dark)" srcset="${darkSrc}"><source media="(prefers-color-scheme: light)" srcset="${lightSrc}"><img src="${lightSrc}" alt="${escapeXml(alt)}" ${attrs}></picture></a>`;
+}
+
 function buildReadme(data, stats) {
   const heroAlt = `${NAME} — Singularity hero: ${formatNumber(stats.total)} contributions across ${stats.activeDays} active days, longest streak ${stats.longestStreak} days`;
   const pacAlt = `${NAME} — Pac-Man contribution graph: ${formatNumber(stats.total)} contributions, ${stats.activeDays} active days, best day ${stats.bestCount} on ${shortDate(stats.bestDay.date)}, longest streak ${stats.longestStreak} days`;
-  const links = [
-    `<a href="${LINKS.portfolio}">Portfolio</a>`,
-    `<a href="${LINKS.linkedin}">LinkedIn</a>`,
-    `<a href="${LINKS.leetcode}">LeetCode</a>`,
-    `<a href="${LINKS.codeforces}">Codeforces</a>`,
-    `<a href="${LINKS.email}">Email</a>`,
-  ].join(' · ');
-  const buildLines = PROJECTS.map((project) => {
-    const live = project.live ? ` · **[Live demo ↗](${project.live})**` : '';
-    return `- **${project.id} · [${project.name}](${project.repo})** — ${project.blurb} \`${project.stack}\`${live}`;
-  });
+  const linkRow = LINK_CARDS.map((link) => pictureLink(
+    link.href,
+    `assets/links/${link.slug}-dark.svg`,
+    `assets/links/${link.slug}-light.svg`,
+    link.label,
+    `height="36"`,
+  )).join('&nbsp;&nbsp;');
+  const buildCardTag = (project) => pictureLink(
+    project.url,
+    `assets/cards/${project.slug}-dark.svg`,
+    `assets/cards/${project.slug}-light.svg`,
+    `${project.name} — ${project.cardBlurb}`,
+    `width="48.5%"`,
+  );
+  const stackChips = TECH_STACK.map((tech) => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/${tech.slug}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack/${tech.slug}-light.svg"><img src="assets/stack/${tech.slug}-light.svg" alt="${escapeXml(tech.label)}" height="30"></picture>`).join('&nbsp;');
   const lines = [
     `<p align="center">`,
     `  <picture>`,
@@ -1451,10 +1596,10 @@ function buildReadme(data, stats) {
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${links}`,
+    `  ${linkRow}`,
     `</p>`,
     ``,
-    `> Building full-stack, AI and systems software with an editorial eye — fast interfaces, thoughtful models and low-level tools that feel calm to use.<br>**Now building:** Pulse, KeyPulse and CodeForge.`,
+    `> Building full-stack, AI & systems software with an editorial eye — fast UIs, sharp models, calm tools.<br>**Now building:** Pulse, KeyPulse & CodeForge.`,
     ``,
     `<p align="center">`,
     `  <picture>`,
@@ -1464,17 +1609,23 @@ function buildReadme(data, stats) {
     `  </picture>`,
     `</p>`,
     ``,
-    `<details>`,
-    `<summary>How to read the instruments</summary>`,
-    ``,
-    `- **Singularity hero** — a Gargantua-style Kerr black hole with relativistic Doppler beaming, continuous gravitational lensing arches, sheared Einstein background stars, and a razor-thin photon ring. Every one of the last 365 days orbits in Keplerian rings around the shadow; busier days sit closer and burn hotter.`,
-    `- **Pac-Man contribution graph** — your complete, unobstructed GitHub contribution calendar (Sunday top to Saturday bottom, with exact month and weekday axes plus intensity legend) framed inside a double-line neon arcade maze with side warp tunnels. Quiet days carry subtle arcade dots and the top 4 peak days pulse as power pellets.`,
-    `- **The ghosts** — Pulse, KeyPulse, CodeForge and Resume AI patrol across the real calendar. Pac-Man sweeps through active streaks eating tiles (leaving faint outlines so the real graph stays readable), powers up, eats two ghosts for +200 and +400, and sends their eyes back through the warp tunnel before every tile respawns.`,
-    `</details>`,
-    ``,
     `### Featured Builds`,
     ``,
-    ...buildLines,
+    `<p align="center">`,
+    `  ${buildCardTag(PROJECTS[0])}&nbsp;&nbsp;${buildCardTag(PROJECTS[1])}`,
+    `</p>`,
+    `<p align="center">`,
+    `  ${buildCardTag(PROJECTS[2])}&nbsp;&nbsp;${buildCardTag(PROJECTS[3])}`,
+    `</p>`,
+    `<p align="center">`,
+    `  ${buildCardTag(PROJECTS[4])}`,
+    `</p>`,
+    ``,
+    `### Tech Stack`,
+    ``,
+    `<p align="center">`,
+    `  ${stackChips}`,
+    `</p>`,
     ``,
     `<p align="center"><sub>Profile telemetry refreshes daily from live GitHub data.</sub></p>`,
     ``,
@@ -1488,7 +1639,13 @@ async function main() {
   stats.days = data.days;
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const assetsDir = path.join(root, 'assets');
+  const linksDir = path.join(assetsDir, 'links');
+  const cardsDir = path.join(assetsDir, 'cards');
+  const stackDir = path.join(assetsDir, 'stack');
   fs.mkdirSync(assetsDir, { recursive: true });
+  fs.mkdirSync(linksDir, { recursive: true });
+  fs.mkdirSync(cardsDir, { recursive: true });
+  fs.mkdirSync(stackDir, { recursive: true });
   const outputs = {
     'singularity-hero-dark.svg': renderHero('dark', stats),
     'singularity-hero-light.svg': renderHero('light', stats),
@@ -1497,6 +1654,18 @@ async function main() {
   };
   for (const [filename, contents] of Object.entries(outputs)) {
     fs.writeFileSync(path.join(assetsDir, filename), contents);
+  }
+  for (const link of LINK_CARDS) {
+    fs.writeFileSync(path.join(linksDir, `${link.slug}-dark.svg`), renderLinkCard('dark', link));
+    fs.writeFileSync(path.join(linksDir, `${link.slug}-light.svg`), renderLinkCard('light', link));
+  }
+  for (const project of PROJECTS) {
+    fs.writeFileSync(path.join(cardsDir, `${project.slug}-dark.svg`), renderProjectCard('dark', project));
+    fs.writeFileSync(path.join(cardsDir, `${project.slug}-light.svg`), renderProjectCard('light', project));
+  }
+  for (const tech of TECH_STACK) {
+    fs.writeFileSync(path.join(stackDir, `${tech.slug}-dark.svg`), renderTechChip('dark', tech));
+    fs.writeFileSync(path.join(stackDir, `${tech.slug}-light.svg`), renderTechChip('light', tech));
   }
   fs.writeFileSync(path.join(root, 'README.md'), buildReadme(data, stats));
   console.log(`Generated profile assets from ${data.source} data: ${stats.total} contributions, ${stats.activeDays} active days, ${stats.longestStreak}-day streak.`);

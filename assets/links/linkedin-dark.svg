@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 36" width="118" height="36" role="img" aria-label="LinkedIn">
+<defs>
+<linearGradient id="linkBg-linkedin-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161412"/><stop offset="1" stop-color="#11100F"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="117" height="35" rx="7.5" fill="url(#linkBg-linkedin-dark)" stroke="#E8B86D" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="1" y="1" width="116" height="1" rx="0.5" fill="#E8B86D" opacity="0.22"/>
+<rect x="12.5" y="11.5" width="13" height="13" rx="2.6" fill="none" stroke="#E8B86D" stroke-width="1.35"/><circle cx="16.1" cy="15.3" r="1.05" fill="#E8B86D"/><path d="M 16.1 17.6 V 21.4 M 19.1 21.4 V 18.9 C 19.1 17.5 21.8 17.4 21.8 19 V 21.4" fill="none" stroke="#E8B86D" stroke-width="1.35" stroke-linecap="round"/>
+<text x="33" y="22.2" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.1" fill="#F5F0E6">LinkedIn</text>
+<text x="105" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E8B86D" opacity="0.9">↗</text>
+</svg>

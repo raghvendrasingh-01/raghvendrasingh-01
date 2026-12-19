@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 69 30" width="69" height="30" role="img" aria-label="Java">
+<rect x="0.5" y="0.5" width="68" height="29" rx="5.5" fill="#F6F2EA" stroke="#9A6B22" stroke-opacity="0.26" stroke-width="1"/>
+<circle cx="13" cy="15" r="4.6" fill="#A86F1F" opacity="0.16"/>
+<circle cx="13" cy="15" r="2.5" fill="#A86F1F"/>
+<text x="23" y="18.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="600" letter-spacing="0.2" fill="#121110">Java</text>
+</svg>
