@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/singularity-hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/singularity-hero-light.svg">
-    <img src="assets/singularity-hero-light.svg" alt="Raghvendra Singh — Singularity hero: 756 contributions across 108 active days, longest streak 16 days" width="100%">
+    <img src="assets/singularity-hero-light.svg" alt="Raghvendra Singh — Singularity hero: 774 contributions across 110 active days, longest streak 18 days" width="100%">
   </picture>
 </p>
 
@@ -38,7 +38,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/pacman-board-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/pacman-board-light.svg">
-    <img src="assets/pacman-board-light.svg" alt="Raghvendra Singh — Pac-Man contribution graph: 756 contributions, 108 active days, best day 52 on DEC 10, longest streak 16 days" width="100%">
+    <img src="assets/pacman-board-light.svg" alt="Raghvendra Singh — Pac-Man contribution graph: 774 contributions, 110 active days, best day 52 on DEC 10, longest streak 18 days" width="100%">
   </picture>
 </p>
 
